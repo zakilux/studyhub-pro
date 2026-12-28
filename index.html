@@ -8015,170 +8015,6 @@ direction: ltr;
         }
 
         /* ========================================================== */
-        /* SAVED RESOURCES PREMIUM (v1.7)                             */
-        /* ========================================================== */
-        #profilePage .profile-section.pro-card:has(#savedResourcesGrid) {
-            --u: clamp(12px, min(1.75vh, 3.8vw), 20px);
-            --u: clamp(12px, min(1.75svh, 3.8vw), 20px);
-            width: min(100%, calc(var(--u) * 53)); margin-inline: auto; padding: calc(var(--u) * 1.4);
-        }
-        #profilePage .profile-section:has(#savedResourcesGrid) .pro-section-head { position: relative; justify-content: center; }
-        #profilePage .profile-section:has(#savedResourcesGrid) .pro-section-title { flex-direction: column; text-align: center; padding: 0 48px; gap: 0.45rem; }
-        #profilePage .profile-section:has(#savedResourcesGrid) .saved-filter-wrapper { position: absolute; top: 0; right: 0; margin: 0; }
-        #profilePage #savedFilterBtn { width: 44px; height: 44px; }
-
-        #savedResourcesGrid {
-            display: flex; flex-wrap: wrap; justify-content: center; gap: var(--u);
-            max-height: none; overflow: visible; padding: 0.4rem 0; contain: none;
-        }
-        #savedResourcesGrid .resource-card.saved-grid-card {
-            --h1: #6C63FF; --h2: #00D4FF;
-            flex: 0 0 calc(var(--u) * 15.5); height: auto; min-height: 0; border-radius: 18px;
-            animation: savedRise 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
-            transition: transform 0.25s ease;
-        }
-        #savedResourcesGrid .saved-grid-card:nth-child(3n+2) { --h1: #FF6584; --h2: #6C63FF; animation-delay: 0.04s; }
-        #savedResourcesGrid .saved-grid-card:nth-child(3n) { --h1: #00D4AA; --h2: #4A90D9; animation-delay: 0.08s; }
-        #savedResourcesGrid .resource-card.saved-grid-card:hover { transform: translateY(-6px); box-shadow: 0 16px 34px rgba(0,0,0,0.4); }
-
-        /* Glowing border and light sweep */
-        #savedResourcesGrid .resource-card.saved-grid-card::after {
-            content: ''; position: absolute; inset: 0; z-index: 5; pointer-events: none; border-radius: inherit;
-            background: none; box-shadow: inset 0 0 0 1.5px var(--h1); opacity: 0; transform: none; transition: opacity 0.25s ease;
-        }
-        #savedResourcesGrid .resource-card.saved-grid-card::before {
-            content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 45%; height: auto; z-index: 4; pointer-events: none;
-            background: linear-gradient(100deg, transparent, rgba(255,255,255,0.12), transparent);
-            opacity: 0; transform: translateX(-120%); transition: none;
-        }
-        #savedResourcesGrid .saved-grid-card:hover::after { opacity: 1; }
-        #savedResourcesGrid .saved-grid-card:hover::before { opacity: 1; transform: translateX(340%); transition: transform 0.6s ease; }
-
-        /* !important beats the inline styles from createResourceCard() */
-        #savedResourcesGrid .resource-thumbnail {
-            height: calc(var(--u) * 7) !important;
-            background: radial-gradient(circle at 80% 15%, var(--h2), transparent 60%),
-                        linear-gradient(135deg, var(--h1), #141a2e 85%) !important;
-        }
-        #savedResourcesGrid .resource-thumbnail:has(.youtube-play-button) .resource-icon-wrapper { display: none; }
-        #savedResourcesGrid .resource-badge {
-            top: 8px; font-size: 12px; padding: 2px 9px; color: #FFD166;
-            background: rgba(10,14,26,0.65); border: 1px solid rgba(255,209,102,0.35);
-        }
-        #savedResourcesGrid .featured-badge { left: 8px; right: auto; }
-        #savedResourcesGrid .youtube-play-button {
-            top: 62%; width: 44px !important; height: 44px !important; animation: none;
-            transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1);
-        }
-        #savedResourcesGrid .saved-grid-card:hover .youtube-play-button { transform: translate(-50%, -50%) scale(1.15); }
-
-        #savedResourcesGrid .resource-body { padding: calc(var(--u) * 0.9) !important; gap: 0.4rem; }
-        #savedResourcesGrid .resource-category,
-        #savedResourcesGrid .resource-link-type { font-size: 12px !important; }
-        #savedResourcesGrid .resource-title {
-            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-            white-space: normal; line-height: 1.4; min-height: 2.8em; margin: 0 !important;
-            font-size: max(13px, calc(var(--u) * 0.95)) !important;
-        }
-        #savedResourcesGrid .resource-meta { font-size: 12px !important; margin-bottom: 0.3rem !important; }
-
-        /* Buttons */
-        #savedResourcesGrid .btn-download {
-            min-height: 44px; font-size: 13px !important; border-radius: 12px; isolation: isolate;
-            overflow: hidden !important; transition: transform 0.15s ease;
-        }
-        #savedResourcesGrid .btn-download::before {
-            content: ''; position: absolute; inset: 0; width: auto; height: auto; z-index: -1; border-radius: inherit;
-            background: linear-gradient(135deg, #4A42D1, #6C63FF); opacity: 0; transform: none; transition: opacity 0.25s ease;
-        }
-        #savedResourcesGrid .btn-download:hover::before { opacity: 1; }
-        #savedResourcesGrid .saved-grid-card:has(.youtube-play-button) .btn-download i::before { content: "\f04b"; }
-        #savedResourcesGrid .save-btn { width: 44px !important; height: 44px !important; border-radius: 12px; transition: transform 0.2s ease; }
-        #savedResourcesGrid .save-btn:hover { transform: scale(1.08); }
-        #savedResourcesGrid button:active { transform: scale(0.94); }
-        #savedResourcesGrid button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-        @keyframes savedRise {
-            from { opacity: 0; transform: translateY(18px) scale(0.97); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        @media (max-width: 576px) {
-            #savedResourcesGrid { gap: 0.6rem; }
-            #savedResourcesGrid .resource-card.saved-grid-card { flex-basis: calc(50% - 0.3rem); }
-            #savedResourcesGrid .resource-body { padding: 0.55rem !important; }
-        }
-        @media (max-width: 380px) {
-            #savedResourcesGrid .resource-card.saved-grid-card { flex-basis: 100%; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            #savedResourcesGrid .resource-card.saved-grid-card { animation: none; transition: none; }
-            #savedResourcesGrid .saved-grid-card::before { display: none; }
-        }
-
-        /* ========================================================== */
-        /* SAVED RESOURCES: HEADER + 3x2 SCROLL GRID (v1.8)           */
-        /* ========================================================== */
-
-        /* Centered header */
-        #profilePage .profile-section:has(#savedResourcesGrid) .pro-section-head { justify-content: center; margin-bottom: 0; }
-        #profilePage .profile-section:has(#savedResourcesGrid) .pro-section-title { width: 100%; align-items: center; gap: 0.7rem; }
-        #profilePage .profile-section:has(#savedResourcesGrid) .pro-section-title > div {
-            display: flex; flex-direction: column; align-items: center; gap: 0.5rem; text-align: center;
-        }
-        #profilePage .profile-section:has(#savedResourcesGrid) .pro-title-icon {
-            width: 54px; height: 54px; border-radius: 18px; font-size: 1.25rem;
-            box-shadow: 0 0 0 6px rgba(108,99,255,0.14), 0 10px 28px rgba(0,212,255,0.3);
-        }
-        #profilePage .profile-section:has(#savedResourcesGrid) h3 {
-            display: block; margin: 0; padding: 0; border: 0; line-height: 1.2;
-            font-size: max(20px, calc(var(--u) * 1.6)); font-weight: 900; letter-spacing: -0.4px;
-            background: linear-gradient(90deg, #8B83FF, #00D4FF, #FF85A0);
-            -webkit-background-clip: text; background-clip: text; color: transparent;
-        }
-        #profilePage .profile-section:has(#savedResourcesGrid) h3::after { content: none; }
-        #profilePage .profile-section:has(#savedResourcesGrid) .pro-section-sub {
-            margin: 0; padding: 4px 14px; font-size: 12px; border-radius: 50px;
-            border: 1px solid var(--border-color); background: var(--bg-glass);
-        }
-
-        /* 3 columns, 2 rows visible, then scroll */
-        #savedResourcesGrid {
-            --card: calc(var(--u) * 9 + 185px);
-            justify-content: center; align-content: flex-start;
-            max-height: calc(var(--card) * 2 + var(--u) + 16px);
-            overflow-x: hidden; overflow-y: auto; padding: 8px 10px 8px 2px;
-            scroll-snap-type: y proximity; overscroll-behavior: auto;
-            scrollbar-width: auto; scrollbar-color: auto;
-        }
-        #savedResourcesGrid .resource-card.saved-grid-card {
-            flex: 0 0 calc((100% - var(--u) * 2) / 3); min-width: 0;
-            height: var(--card); scroll-snap-align: start; scroll-margin-top: 8px;
-        }
-
-        /* Scroll bar */
-        #savedResourcesGrid::-webkit-scrollbar { width: 10px; }
-        #savedResourcesGrid::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); border-radius: 10px; }
-        #savedResourcesGrid::-webkit-scrollbar-thumb {
-            background: linear-gradient(180deg, #6C63FF, #00D4FF); border-radius: 10px;
-            border: 2px solid transparent; background-clip: padding-box;
-        }
-        #savedResourcesGrid::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #FF6584, #6C63FF); background-clip: padding-box; }
-        @supports not selector(::-webkit-scrollbar) {
-            #savedResourcesGrid { scrollbar-width: thin; scrollbar-color: var(--primary) transparent; }
-        }
-
-        @media (max-width: 768px) {
-            #savedResourcesGrid .resource-card.saved-grid-card { flex-basis: calc((100% - var(--u)) / 2); }
-        }
-        @media (max-width: 576px) {
-            #savedResourcesGrid { max-height: calc(var(--card) * 2 + 0.6rem + 16px); }
-            #savedResourcesGrid .resource-card.saved-grid-card { flex-basis: calc(50% - 0.3rem); }
-        }
-        @media (max-width: 380px) {
-            #savedResourcesGrid .resource-card.saved-grid-card { flex-basis: 100%; }
-        }
-
-        /* ========================================================== */
         /* PROFILE CARD: AURORA DESIGN, SAME SIZE (v2.0)              */
         /* ========================================================== */
         #profilePage .profile-header.pro-card {
@@ -10333,6 +10169,309 @@ direction: ltr;
         @keyframes linkIn { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
         @media (max-width: 420px) { #adminContacts #contactLinksList { grid-template-columns: 1fr; } }
         @media (prefers-reduced-motion: reduce) { #adminContacts .adm-link-row { animation: none; transition: none; } }
+
+        /* ========================================================== */
+        /* PROFILE: ONE ORGANIZED BLOCK (v7.0)                        */
+        /* ========================================================== */
+        #profilePage .profile-container.one-block {
+            display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start;
+            width: calc(100% - 1.5rem); max-width: 1220px; margin: 1.5rem auto; padding: 14px; border-radius: 28px;
+            background: linear-gradient(135deg, rgba(108,99,255,0.14), rgba(0,212,255,0.06)), var(--bg-secondary);
+            border: 1px solid rgba(139,131,255,0.45); box-shadow: 0 0 40px rgba(108,99,255,0.2);
+        }
+        #profilePage .profile-container.one-block > .profile-header.pro-card { --u: 12.5px; width: 100%; margin: 0; }
+        #profilePage .one-block .profile-header .profile-actions { grid-template-columns: 1fr 1fr; }
+        #profilePage .one-block .profile-action-btn.primary { grid-column: 1 / -1; }
+
+        /* Right side */
+        #profilePage .ob-side { min-width: 0; }
+        #profilePage .ob-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 12px; padding: 6px; border-radius: 18px; border: 1px solid var(--border-color); background: var(--bg-tertiary); }
+        #profilePage .ob-tabs button { min-height: 44px; border: 0; border-radius: 13px; background: transparent; color: var(--text-secondary); font-weight: 800; cursor: pointer; transition: transform 0.2s ease, color 0.2s ease; }
+        #profilePage .ob-tabs button:hover { color: var(--text-primary); transform: translateY(-2px); }
+        #profilePage .ob-tabs button[aria-selected="true"] { color: #fff; background: linear-gradient(135deg, #6C63FF, #FF6584); box-shadow: 0 8px 20px rgba(108,99,255,0.4); }
+        [data-theme="cyberpunk"] #profilePage .ob-tabs button[aria-selected="true"] { color: #05050A; background: linear-gradient(135deg, #00F3FF, #FF00FF); }
+
+        /* !important beats the earlier stand-alone section sizes */
+        #profilePage .ob-side > .ob-panel { width: 100% !important; margin: 0 !important; padding: 16px !important; animation: obIn 0.3s ease-out; }
+        #profilePage .ob-side > .ob-panel[hidden] { display: none !important; }
+        #profilePage .ob-panel .pro-title-icon { display: none; }
+        #profilePage .ob-panel .pro-divider { margin: 8px auto 10px; }
+
+        /* Edit form in two columns */
+        @media (min-width: 1200px) {
+            #profilePage .ob-panel .pro-edit-pane.active .pro-edit-form { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; align-items: start; }
+            #profilePage .ob-panel .pro-edit-form > .pro-save-btn { grid-column: 1 / -1; justify-self: center; }
+            #profilePage .ob-panel .password-requirements { grid-template-columns: 1fr; }
+        }
+        @media (min-width: 992px) {
+            #profilePage .profile-container.one-block { grid-template-columns: 370px minmax(0, 1fr); }
+        }
+        @keyframes obIn { from { opacity: 0; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
+        @media (prefers-reduced-motion: reduce) { #profilePage .ob-side > .ob-panel { animation: none; } }
+
+        /* ========================================================== */
+        /* PROFILE: ORGANIZED + ANIMATED (v7.2)                       */
+        /* ========================================================== */
+
+        /* Both columns end at the same height */
+        #profilePage .profile-container.one-block { align-items: stretch; box-shadow: 0 20px 50px rgba(0,0,0,0.3), 0 0 36px rgba(108,99,255,0.22); }
+        #profilePage .one-block .ob-side { display: flex; flex-direction: column; }
+        #profilePage .one-block .ob-side > .ob-panel { flex: 1; }
+        #profilePage .one-block .profile-header.pro-card,
+        #profilePage .one-block .ob-panel.pro-card { border: 1px solid rgba(139,131,255,0.35); border-radius: 22px; }
+
+        /* Cover, name and avatar */
+        #profilePage .one-block .profile-name {
+            background: linear-gradient(90deg, #fff, #b7b2ff, #ff9db2) !important;
+            -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; -webkit-text-fill-color: transparent !important;
+        }
+        [data-theme="light"] #profilePage .one-block .profile-name { background-image: linear-gradient(90deg, #3730a3, #7c3aed, #be185d) !important; }
+
+        /* Sliding tabs */
+        #profilePage .one-block .ob-tabs { position: relative; isolation: isolate; gap: 0; }
+        #profilePage .one-block .ob-tabs::before {
+            content: ''; position: absolute; top: 6px; bottom: 6px; left: 6px; width: calc(50% - 6px); z-index: -1;
+            border-radius: 13px; background: linear-gradient(135deg, #6C63FF, #FF6584);
+            box-shadow: 0 8px 20px rgba(108,99,255,0.4); transition: transform 0.35s cubic-bezier(0.34,1.3,0.64,1);
+        }
+        #profilePage .one-block .ob-tabs:has(button:nth-child(2)[aria-selected="true"])::before { transform: translateX(100%); }
+        #profilePage .one-block .ob-tabs button[aria-selected] { background: transparent; box-shadow: none; }
+        #profilePage .one-block .ob-tabs button[aria-selected="true"] { color: #fff; }
+
+        /* Panel header: description on the left, filter on the right */
+        #profilePage .one-block .ob-panel .pro-section-head { display: flex; align-items: center; justify-content: space-between !important; gap: 10px; }
+        #profilePage .one-block .ob-panel .pro-section-title { width: auto !important; padding: 0 !important; }
+        #profilePage .one-block .ob-panel .pro-section-title h3 { display: none !important; }
+        #profilePage .one-block .ob-panel .saved-filter-wrapper { position: relative !important; flex-shrink: 0; }
+
+        /* Stats lift on hover */
+        #profilePage .one-block .profile-stat:hover { transform: translateY(-4px); }
+
+        [data-theme="cyberpunk"] #profilePage .one-block .ob-tabs::before { background: linear-gradient(135deg, #00F3FF, #FF00FF); }
+        [data-theme="cyberpunk"] #profilePage .one-block .ob-tabs button[aria-selected="true"] { color: #05050A; }
+        @media (prefers-reduced-motion: reduce) { #profilePage .one-block .ob-tabs::before { transition: none; } }
+
+        /* ========================================================== */
+        /* SAVED CARDS = RESOURCE CARDS (v7.3)                        */
+        /* ========================================================== */
+        #savedResourcesGrid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; align-content: start;
+            max-height: 75vh; overflow-y: auto; padding: 4px 8px 4px 2px;
+        }
+        #savedResourcesGrid > .w-100 { grid-column: 1 / -1; }
+        #savedResourcesGrid .resource-card { display: flex; flex-direction: column; min-height: 0; height: 100%; margin: 0; border-radius: 16px; opacity: 1; }
+        #savedResourcesGrid .resource-thumbnail { height: 110px; flex-shrink: 0; }
+        #savedResourcesGrid .resource-icon-wrapper { width: 52px; height: 52px; font-size: 1.3rem; }
+        #savedResourcesGrid .youtube-play-button { width: 44px; height: 44px; }
+        #savedResourcesGrid .resource-badge { top: 8px; padding: 2px 9px; font-size: 11px; }
+        #savedResourcesGrid .featured-badge { left: 8px; }
+        #savedResourcesGrid .new-badge { right: 8px; }
+        #savedResourcesGrid .resource-body { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 12px; }
+        #savedResourcesGrid .resource-category,
+        #savedResourcesGrid .resource-link-type { font-size: 11px; padding: 3px 8px; }
+        #savedResourcesGrid .resource-title {
+            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+            min-height: 2.7em; margin: 0; font-size: 0.92rem; line-height: 1.35;
+        }
+        #savedResourcesGrid .resource-meta { margin: auto 0 0; padding: 0; font-size: 12px; }
+        #savedResourcesGrid .resource-footer { margin: 0; padding: 0; gap: 8px; }
+        #savedResourcesGrid .btn-download { min-height: 40px; padding-top: 0; padding-bottom: 0; font-size: 13px; border-radius: 11px; }
+        #savedResourcesGrid .save-btn { width: 40px; height: 40px; flex-shrink: 0; border-radius: 11px; }
+        @media (max-width: 576px) { #savedResourcesGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+        @media (max-width: 380px) { #savedResourcesGrid { grid-template-columns: 1fr; } }
+
+        /* ========================================================== */
+        /* PROFILE STATS: TWO FRAMED CARDS (v7.4)                     */
+        /* ========================================================== */
+        #profilePage .profile-header .profile-stats-row {
+            display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%;
+            padding: 0; border: 0; background: none; box-shadow: none; overflow: visible;
+        }
+        #profilePage .profile-header .profile-stats-row .profile-stat.pro-frame {
+            --tone: 0, 212, 255; position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px;
+            min-width: 0; padding: 14px 8px 12px; border-radius: 18px; border: 1px solid rgba(var(--tone), 0.6);
+            background: linear-gradient(170deg, rgba(var(--tone), 0.2), rgba(var(--tone), 0.04));
+            box-shadow: inset 0 0 0 3px rgba(var(--tone), 0.08), 0 8px 20px rgba(0,0,0,0.2);
+            transition: transform 0.25s ease, box-shadow 0.25s ease; animation: statIn 0.4s ease-out backwards;
+        }
+        #profilePage .profile-header .profile-stats-row .profile-stat.pro-frame:nth-child(2) { --tone: 139, 131, 255; animation-delay: 0.08s; }
+        #profilePage .profile-header .profile-stats-row .profile-stat.pro-frame:hover {
+            transform: translateY(-4px); box-shadow: inset 0 0 0 3px rgba(var(--tone), 0.15), 0 12px 26px rgba(var(--tone), 0.35);
+        }
+
+        /* Icon in its own tile */
+        #profilePage .profile-header .profile-stats-row .profile-stat-icon {
+            width: 36px; height: 36px; margin: 0 0 2px; display: inline-flex; align-items: center; justify-content: center;
+            border-radius: 12px; font-size: 15px; color: rgb(var(--tone)); background: rgba(var(--tone), 0.18); filter: none;
+        }
+        /* The date stays on one line with room around it */
+        #profilePage .profile-header .profile-stats-row .profile-stat-value {
+            margin: 0; max-width: 100%; font-size: 1.25rem; line-height: 1.3; white-space: nowrap; color: var(--text-primary);
+        }
+        #profilePage .profile-header .profile-stats-row .profile-stat-label { margin: 0; font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+
+        [data-theme="light"] #profilePage .profile-header .profile-stats-row .profile-stat.pro-frame { box-shadow: 0 6px 16px rgba(31,37,64,0.12); }
+        @keyframes statIn { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
+        @media (prefers-reduced-motion: reduce) {
+            #profilePage .profile-header .profile-stats-row .profile-stat.pro-frame { animation: none; transition: none; }
+        }
+
+        /* ========================================================== */
+        /* SAVED LIST: NO INNER SCROLL, NO CUT CARDS (v7.6)           */
+        /* !important overrides the earlier fixed-height rules        */
+        /* ========================================================== */
+        #profilePage #savedResourcesGrid {
+            flex: 0 0 auto !important; min-height: 0 !important; max-height: none !important; overflow: visible !important;
+            padding: 4px 2px !important; -webkit-mask-image: none !important; mask-image: none !important;
+        }
+        @media (min-width: 992px) {
+            #profilePage .profile-container.one-block { align-items: start; }
+
+            /* Your card stays in view while the saved list scrolls past */
+            #profilePage .profile-container.one-block > .profile-header.pro-card {
+                position: sticky !important; align-self: start; top: var(--stick, 90px);
+            }
+        }
+
+        /* ========================================================== */
+        /* SAVED LIST: 2 ROWS + FADED PEEK, WITH SCROLL BAR (v7.7)    */
+        /* ========================================================== */
+        #profilePage #savedResourcesGrid {
+            max-height: var(--fit, 760px) !important; overflow-x: hidden !important; overflow-y: auto !important;
+            padding: 4px 10px var(--peek, 90px) 2px !important; scroll-behavior: smooth;
+            -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - var(--peek, 90px)), transparent) !important;
+            mask-image: linear-gradient(180deg, #000 calc(100% - var(--peek, 90px)), transparent) !important;
+            scrollbar-width: auto; scrollbar-color: auto;
+        }
+        /* No fade once you reach the end */
+        #profilePage #savedResourcesGrid.at-end { -webkit-mask-image: none !important; mask-image: none !important; }
+
+        #profilePage #savedResourcesGrid::-webkit-scrollbar { width: 9px; }
+        #profilePage #savedResourcesGrid::-webkit-scrollbar-track { background: rgba(139,131,255,0.12); border-radius: 9px; }
+        #profilePage #savedResourcesGrid::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #6C63FF, #FF6584); border-radius: 9px; }
+        @supports not selector(::-webkit-scrollbar) {
+            #profilePage #savedResourcesGrid { scrollbar-width: thin; scrollbar-color: var(--primary) transparent; }
+        }
+
+        @media (min-width: 1200px) {
+            #profilePage #savedResourcesGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+
+        /* ========================================================== */
+        /* PROFILE: CLEAN LIGHT THEME (v7.9)                          */
+        /* !important overrides the earlier dark-first effects        */
+        /* ========================================================== */
+
+        /* Outer frame and the two inner frames */
+        [data-theme="light"] #profilePage .profile-container.one-block {
+            background: linear-gradient(135deg, #eef0ff, #f7f3ff 50%, #eef9ff) !important;
+            border-color: #d9dcf7 !important; box-shadow: 0 14px 40px rgba(79,70,229,0.12) !important;
+        }
+        [data-theme="light"] #profilePage .one-block .profile-header.pro-card,
+        [data-theme="light"] #profilePage .one-block .ob-panel.pro-card {
+            background: #fff !important; border: 1px solid #e3e5fa !important; box-shadow: 0 6px 20px rgba(79,70,229,0.08) !important;
+        }
+        [data-theme="light"] #profilePage .one-block .profile-header-inner {
+            background: linear-gradient(180deg, transparent 45%, #f7f7ff) !important;
+        }
+
+        /* Bright, clear cover */
+        [data-theme="light"] #profilePage .one-block .profile-cover { background: linear-gradient(120deg, #6366f1, #a855f7 45%, #ec4899 70%, #22d3ee) !important; }
+        [data-theme="light"] #profilePage .one-block .profile-cover::before { opacity: 0.35 !important; }
+
+        /* Bio, chips and stats */
+        [data-theme="light"] #profilePage .one-block .profile-bio,
+        [data-theme="light"] #profilePage .one-block .pro-chip { background: #f5f6ff !important; border-color: #dfe2fb !important; color: #2b3054; box-shadow: none !important; }
+        [data-theme="light"] #profilePage .one-block .profile-handle { background: #eef0ff; color: #4338ca; box-shadow: none; }
+        [data-theme="light"] #profilePage .one-block .profile-stat.pro-frame { background: linear-gradient(170deg, rgba(var(--tone), 0.16), #fff) !important; box-shadow: none !important; }
+
+        /* Buttons */
+        [data-theme="light"] #profilePage .one-block .profile-action-btn { color: #2b3054; box-shadow: none !important; }
+        [data-theme="light"] #profilePage .one-block .profile-action-btn.primary { color: #fff; background: linear-gradient(135deg, #6366f1, #ec4899) !important; box-shadow: 0 8px 18px rgba(99,102,241,0.28) !important; }
+
+        /* Tabs, description and cards */
+        [data-theme="light"] #profilePage .one-block .ob-tabs { background: #fff; border-color: #e3e5fa; }
+        [data-theme="light"] #profilePage .one-block .pro-section-sub { color: #525a7f; }
+        [data-theme="light"] #profilePage .one-block #savedResourcesGrid .resource-card { box-shadow: 0 4px 12px rgba(31,37,64,0.08); }
+        [data-theme="light"] #profilePage .one-block #savedResourcesGrid .resource-card:hover { box-shadow: 0 12px 24px rgba(79,70,229,0.18); }
+
+        /* ========================================================== */
+        /* SAVED CARDS: NO CLIPPING ON HOVER (v8.0)                   */
+        /* ========================================================== */
+        #profilePage #savedResourcesGrid {
+            padding-top: 14px !important;
+            padding-left: 8px !important;
+            scroll-padding-top: 14px;
+        }
+
+        /* ========================================================== */
+        /* EDIT PROFILE: IDENTITY + SECURITY, ORGANIZED (v8.1)        */
+        /* ========================================================== */
+
+        /* Full-width switch */
+        #profilePage .one-block .ob-panel .pro-edit-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 0 0 14px; padding: 6px; border-radius: 16px; background: var(--bg-tertiary); border: 1px solid var(--border-color); }
+        #profilePage .one-block .ob-panel .pro-edit-tab { justify-content: center; min-height: 42px; margin: 0; border-radius: 12px; border-color: transparent; }
+        #profilePage .one-block .ob-panel .pro-edit-tab.active { box-shadow: 0 6px 18px rgba(0,212,255,0.35); }
+
+        /* Each field in its own frame; a row always has equal heights */
+        #profilePage .one-block .ob-panel .pro-edit-pane.active .pro-edit-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
+        #profilePage .one-block .ob-panel .pro-edit-form > .mb-3 {
+            margin: 0 !important; min-width: 0; padding: 12px; border-radius: 16px; border: 1px solid var(--border-color);
+            background: linear-gradient(150deg, rgba(108,99,255,0.1), rgba(0,212,255,0.03));
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        #profilePage .one-block .ob-panel .pro-edit-form > .mb-3:focus-within { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 10px 26px rgba(0,212,255,0.2); }
+        #profilePage .one-block .ob-panel .pro-edit-form .pro-input { min-height: 46px; font-size: 14px; border-width: 1px; }
+        #profilePage .one-block .ob-panel .pro-edit-form .pro-hint { margin-top: 6px; font-size: 12px; line-height: 1.45; }
+
+        /* Identity: bio gets the full row */
+        #profilePage .one-block .pro-edit-form > .mb-3:has(#profileEditBio) { grid-column: 1 / -1; }
+
+        /* Security: passwords on the left, new password and its rules on the right */
+        #profilePage .one-block .pro-edit-form > .mb-3:has(#userCurrentPass) { grid-area: 1 / 1; }
+        #profilePage .one-block .pro-edit-form > .mb-3:has(#userConfirmPass) { grid-area: 2 / 1; }
+        #profilePage .one-block .pro-edit-form > .mb-3:has(#userNewPass) { grid-area: 1 / 2 / span 2; }
+        #profilePage .one-block .pro-edit-form > .mb-3:has(#userPassHint) { grid-column: 1 / -1; }
+        #profilePage .one-block .ob-panel .password-requirements { grid-template-columns: 1fr; margin: 8px 0 0 !important; }
+
+        #profilePage .one-block .ob-panel .pro-edit-form > .pro-save-btn { grid-column: 1 / -1; justify-self: stretch; width: 100%; justify-content: center; min-height: 48px; margin: 2px 0 0; }
+        #profilePage .one-block .ob-panel .danger-zone { margin-top: 14px; padding: 14px 16px; border-radius: 16px; transition: box-shadow 0.25s ease; }
+        #profilePage .one-block .ob-panel .danger-zone:hover { box-shadow: 0 0 22px rgba(255,71,87,0.28); }
+
+        [data-theme="light"] #profilePage .one-block .ob-panel .pro-edit-form > .mb-3 { background: #f7f8ff; border-color: #e0e3fa; }
+
+        @media (max-width: 768px) {
+            #profilePage .one-block .ob-panel .pro-edit-pane.active .pro-edit-form { grid-template-columns: 1fr; }
+            #profilePage .one-block .ob-panel .pro-edit-form > .mb-3 { grid-area: auto !important; }
+        }
+        @media (prefers-reduced-motion: reduce) { #profilePage .one-block .ob-panel .pro-edit-form > .mb-3 { transition: none; } }
+
+        /* ========================================================== */
+        /* PROFILE TABS WITH ICONS (v8.2)                             */
+        /* ========================================================== */
+        #profilePage .one-block .ob-tabs button { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; font-size: 15px; }
+        #profilePage .one-block .ob-tabs button::before {
+            font-family: "Font Awesome 6 Free"; font-weight: 900; width: 32px; height: 32px; flex-shrink: 0;
+            display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; font-size: 14px;
+            color: var(--primary); background: rgba(108,99,255,0.16);
+            transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), background-color 0.25s ease, color 0.25s ease;
+        }
+        #profilePage .one-block .ob-tabs button:nth-child(1)::before { content: "\f02e"; }
+        #profilePage .one-block .ob-tabs button:nth-child(2)::before { content: "\f4ff"; color: #FF6584; background: rgba(255,101,132,0.16); }
+        #profilePage .one-block .ob-tabs button:hover::before { transform: rotate(-10deg) scale(1.15); }
+        #profilePage .one-block .ob-tabs button[aria-selected="true"]::before {
+            color: #fff; background: rgba(255,255,255,0.22); animation: tabIcon 0.45s cubic-bezier(0.34,1.56,0.64,1);
+        }
+        [data-theme="cyberpunk"] #profilePage .one-block .ob-tabs button[aria-selected="true"]::before { color: #05050A; background: rgba(5,5,10,0.15); }
+
+        @keyframes tabIcon { from { transform: scale(0.5) rotate(-30deg); } to { transform: scale(1) rotate(0); } }
+        @media (max-width: 420px) {
+            #profilePage .one-block .ob-tabs button { gap: 6px; font-size: 13px; }
+            #profilePage .one-block .ob-tabs button::before { width: 26px; height: 26px; font-size: 12px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #profilePage .one-block .ob-tabs button::before { animation: none !important; transition: none; }
+        }
 
     </style>
 </head>
@@ -16334,7 +16473,7 @@ renderSavedGrid();
                 return;
             }
 
-            grid.innerHTML = filtered.map(r => createResourceCard(r, true)).join('');
+            grid.innerHTML = filtered.map(r => createResourceCard(r)).join('');
 
             if (typeof AOS !== 'undefined') AOS.refresh();
         }
@@ -18613,6 +18752,93 @@ document.addEventListener('click', function (e) {
             }
             includeInBothTracks('updateCategorySelect', 'uploadTrack');
             includeInBothTracks('updateEditCategorySelect', 'editTrack');
+        })();
+    </script>
+
+    <script>
+        // Merge the profile sections into one block with tabs
+        (function () {
+            const container = document.querySelector('#profilePage .profile-container');
+            if (!container) return;
+            const header = container.querySelector(':scope > .profile-header');
+            const panels = Array.from(container.querySelectorAll(':scope > .profile-section'));
+            if (!header || panels.length !== 2) return;
+
+            const side = document.createElement('div');
+            side.className = 'ob-side';
+            const tabs = document.createElement('div');
+            tabs.className = 'ob-tabs';
+            tabs.setAttribute('role', 'tablist');
+            side.appendChild(tabs);
+
+            function show(index) {
+                panels.forEach((panel, i) => {
+                    panel.hidden = i !== index;
+                    tabs.children[i].setAttribute('aria-selected', i === index);
+                });
+            }
+
+            ['Saved Resources', 'Edit Profile'].forEach((label, i) => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.setAttribute('role', 'tab');
+                button.textContent = label;
+                button.addEventListener('click', () => show(i));
+                tabs.appendChild(button);
+                panels[i].classList.add('ob-panel');
+                side.appendChild(panels[i]);
+            });
+
+            // Scroll animations would leave hidden tabs invisible
+            [header, ...panels].forEach(el => el.removeAttribute('data-aos'));
+            container.classList.add('one-block');
+            container.appendChild(side);
+            show(0);
+
+            // The "Edit Profile" button now opens its tab
+            window.scrollToEditProfile = function () {
+                show(1);
+                side.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            };
+        })();
+    </script>
+
+    <script>
+        // A tall profile card scrolls to its end first, then stays in view
+        (function () {
+            const card = document.querySelector('#profilePage .profile-header');
+            if (!card || !window.ResizeObserver) return;
+            const update = () => {
+                const top = Math.min(90, window.innerHeight - card.offsetHeight - 16);
+                card.style.setProperty('--stick', top + 'px');
+            };
+            new ResizeObserver(update).observe(card);
+            window.addEventListener('resize', update);
+        })();
+    </script>
+
+    <script>
+        // Show 2 full rows of saved cards plus a faded peek of the third
+        (function () {
+            const grid = document.getElementById('savedResourcesGrid');
+            if (!grid || !window.ResizeObserver) return;
+
+            const markEnd = () =>
+                grid.classList.toggle('at-end', grid.scrollTop + grid.clientHeight >= grid.scrollHeight - 8);
+
+            function fit() {
+                const card = grid.querySelector('.resource-card');
+                if (!card || !card.offsetHeight) return;
+                const gap = parseFloat(getComputedStyle(grid).rowGap) || 16;
+                const peek = Math.round(card.offsetHeight * 0.3);
+                grid.style.setProperty('--peek', peek + 'px');
+                grid.style.setProperty('--fit', (card.offsetHeight * 2 + gap * 2 + peek + 4) + 'px');
+                markEnd();
+            }
+
+            new ResizeObserver(fit).observe(grid);
+            new MutationObserver(fit).observe(grid, { childList: true });
+            grid.addEventListener('scroll', markEnd, { passive: true });
         })();
     </script>
 
